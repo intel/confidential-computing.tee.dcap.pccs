@@ -16,6 +16,10 @@ build: deb rpm
 test:
 	cd service && npm install && npm test && cd -
 
+.PHONY: coverage
+coverage:
+	cd service && npm install && npm run coverage && cd -
+
 .PHONY: deb_sgx_dcap_pccs_pkg
 deb_sgx_dcap_pccs_pkg:
 	./build_infrastructure/installer/linux/deb/sgx-dcap-pccs/build.sh $(PCCS_VERSION)
