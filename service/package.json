@@ -7,9 +7,9 @@
     "@peculiar/asn1-schema": "^2.8.0",
     "@peculiar/asn1-x509": "^2.8.0",
     "@peculiar/x509": "^2.0.0",
-    "asn1js": "^3.0.10",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "asn1js": "^3.0.10",
     "body-parser": "^2.3.0",
     "cls-hooked": "^4.2.2",
     "config": "^4.4.1",
@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "c8": "^12.0.0",
     "chai": "^6.3.0",
     "eslint": "^10.12.0",
     "eslint-plugin-chai-friendly": "^1.2.1",
@@ -54,7 +55,8 @@
     "start": "NODE_ENV=production node pccs_server.js",
     "test": "mocha",
     "eslint": "eslint",
-    "eslintFix": "eslint --fix"
+    "eslintFix": "eslint --fix",
+    "coverage": "c8 --all --src . --exclude \"tests/**\" --exclude \"coverage/**\" --exclude \"**/*.test.js\" --exclude \"eslint.config.js\" --exclude \"**/*Test*.js\" --exclude \"migrations/**\" --reporter=text --reporter=html mocha"
   },
   "allowScripts": {
     "core-js@3.50.0": true,
