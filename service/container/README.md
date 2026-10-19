@@ -9,7 +9,7 @@ docker build --build-arg DCAP_VERSION=DCAP_X.Y -t pccs:my_tag .
 ``` bash
 mkdir -p ~/pccs_tls
 cd ~/pccs_tls
-openssl genrsa -out private.pem 2048
+openssl genrsa -out private.pem 3072
 openssl req -new -key private.pem -out csr.pem
 openssl x509 -req -days 365 -in csr.pem -signkey private.pem -out file.crt
 rm -rf csr.pem
