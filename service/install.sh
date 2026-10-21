@@ -474,7 +474,7 @@ keyUsage=critical,digitalSignature
 EOF
 
             # Register a trap to remove OpenSSL extensions config if the script exits unexpectedly.
-            trap 'rm -f ssl_key/pccs_cert_ext.cnf' EXIT
+            trap 'rm -f ssl_key/pccs_cert_ext.cnf ssl_key/csr.pem ssl_key/ca.srl' EXIT
 
             # Generate the server's private key.
             openssl genrsa -out ssl_key/private.pem 3072
@@ -490,7 +490,7 @@ EOF
                 -out ssl_key/file.crt -extfile ssl_key/pccs_cert_ext.cnf -extensions extensions
 
             # Remove temporary files: the extensions config and the CA serial tracking file.
-            rm -f ssl_key/pccs_cert_ext.cnf ssl_key/ca.srl
+            rm -f ssl_key/pccs_cert_ext.cnf ssl_key/csr.pem ssl_key/ca.srl
             trap - EXIT
             break
         elif [[ "$genkey" == "N" || "$genkey" == "n" ]]

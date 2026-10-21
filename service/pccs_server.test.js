@@ -67,7 +67,7 @@ function makeServerDependencyMocks() {
             databaseCheck:        async() => true, // resolves immediately so tests don't block on startup
         },
         'fs': {
-            chmod:        () => {},
+            promises:     { chmod: async() => {} },
             readFileSync: () => 'test-pem',
         },
         'https':                                   { createServer: () => ({ on: () => {}, listen: () => {} }) },

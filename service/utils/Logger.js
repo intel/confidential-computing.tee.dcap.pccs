@@ -80,7 +80,9 @@ let loggerProxy = globalThis[LOGGER_PROXY_KEY];
 
 if (!loggerProxy) {
     // Ensure file transport path exists before Winston opens the log file.
-    fs.mkdirSync(path.join(scriptDirname, '../logs'), { recursive: true });
+    const logDir = path.join(scriptDirname, '../logs');
+    fs.mkdirSync(logDir, { recursive: true, mode: 0o750 });
+    fs.chmodSync(logDir, 0o750);
 
     let stopped = false;
 
