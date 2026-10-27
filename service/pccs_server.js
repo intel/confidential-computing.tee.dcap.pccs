@@ -90,7 +90,12 @@ async function initializeApp() {
     }
 
     if (Config.get('DB_CONFIG') === 'sqlite') {
-        fs.chmod(Config.get('sqlite').options.storage, 0o640, () => {});
+        const dbPath = Config.get('sqlite').options.storage;
+        try {
+            await fs.promises.chmod(dbPath, 0o640);
+        } catch (error) {
+            logger.warn(`Could not set SQLite database permissions for "${dbPath}": ${error.message}`);
+        }
     }
 }
 
