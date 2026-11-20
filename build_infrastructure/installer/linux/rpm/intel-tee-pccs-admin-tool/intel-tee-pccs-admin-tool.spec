@@ -24,9 +24,13 @@ Requires: bash, coreutils
 # OpenSuse Leap15 and Anolis have 2 interpreters (with global one stuck at 3.6 which is too low for us): https://en.opensuse.org/openSUSE:Packaging_Python
 %if 0%{?sle_version} >= 150000 || 0%{?anolis_ver} >= 8
 
-# When building outside of OBS (locally with rpmbuild), the extra macros are not defined, hence the default for python311 (valid for SLE15 Leap 15.x)
-%{!?single_pythons_311plus: %define single_pythons_311plus python311}
-%{!?primary_python: %define primary_python python3.11}
+# When building outside of OBS (locally with rpmbuild), the extra macros are not defined or empty, hence the default for python311 (valid for SLE15 Leap 15.x)
+%if "%{?single_pythons_311plus}" == ""
+%define single_pythons_311plus python311
+%endif
+%if "%{?primary_python}" == ""
+%define primary_python python3.11
+%endif
 %define python_interpreter %{primary_python}
 
 %if 0%{?sle_version} != 0
